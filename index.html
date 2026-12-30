@@ -3,37 +3,58 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071018">
+  <meta name="theme-color" content="#0b1219">
   <title>Echo Raid — Night Harbour</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main class="shell">
     <header class="topbar">
-      <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 37 12v16L20 38 3 28V12Z"/><path d="m11 15 9-6 9 6v4l-9-6-9 6zm0 8 9-6 9 6v4l-9-6-9 6zm0 7 9-6 9 6"/></svg><div><strong>ECHO<span>RAID</span></strong><small>HARBOUR OPERATIONS</small></div></div>
-      <div class="build"><i></i> FIELD BUILD <b>01 / 05</b></div>
+      <div class="brand">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 37 12v16L20 38 3 28V12Z"/><path d="m11 15 9-6 9 6v4l-9-6-9 6zm0 8 9-6 9 6v4l-9-6-9 6zm0 7 9-6 9 6"/></svg>
+        <div><strong>ECHO<span>RAID</span></strong><small>HARBOUR OPERATIONS</small></div>
+      </div>
+      <div class="build"><i></i><span>FIELD BUILD</span><b>01 / 05</b></div>
     </header>
-    <section class="objective" aria-label="Mission objective"><span class="objective-icon">◇</span><div><small>MISSION OBJECTIVE</small><h1>Steal the core from a robot-guarded harbour and carry it to the boat.</h1></div></section>
     <section class="frame" aria-label="First-person game">
-      <div class="frame-top"><span><b>◈</b> HARBOUR 01 <em>/</em> NIGHT SHIFT</span><span class="render-state"><i></i> VISOR FEED</span></div>
+      <div class="frame-top"><span><b>◈</b> NIGHT HARBOUR <em>/</em> SECTOR 01</span><span class="render-state"><i></i> VISOR FEED</span></div>
       <div id="viewport" class="viewport">
         <canvas id="world" aria-label="First-person 3D harbour scene"></canvas>
         <canvas id="hud" aria-hidden="true"></canvas>
         <div class="intro" id="intro">
           <div class="intro-content">
-            <div class="kicker"><i></i> OPERATION 01</div>
-            <h2>NIGHT<br><span>HARBOUR</span></h2>
-            <p>Rain covers the dock. Patrol units are scanning the cargo lanes. Move between cover and stun them before they fire.</p>
-            <button id="deploy" type="button">Enter harbour <span>→</span></button>
-            <div class="intro-hint">MOUSE CAPTURE ENABLED ON ENTRY</div>
+            <div class="kicker"><i></i> OPERATION 01 <span></span> NIGHT SHIFT</div>
+            <h1>NIGHT<br><span>HARBOUR</span></h1>
+            <p>Explore the coastal region, from the freight yards to the outer districts. Recover the core when you are ready.</p>
+            <button id="deploy" type="button">Enter harbour <span aria-hidden="true">→</span></button>
+            <button id="continue" class="continue" type="button" hidden>Continue exploration</button>
+            <div class="intro-hint">DESKTOP · MOUSE &amp; KEYBOARD</div>
           </div>
         </div>
         <div class="error" id="error" hidden>WebGL is unavailable. Enable hardware acceleration in your browser to play.</div>
       </div>
-      <div class="frame-bottom"><span><i></i> FIRST-PERSON TEST</span><label class="quality">GRAPHICS <select id="quality" aria-label="Graphics quality"><option value="high">High</option><option value="ultra" selected>Ultra</option></select></label><span id="session">STANDBY</span></div>
+      <div class="frame-bottom">
+        <span class="status"><i></i><span id="session">STANDBY</span><span class="fps" id="fps">— FPS</span><span class="fps" id="world-clock">21:00</span></span>
+        <label class="quality">TIME OF DAY
+          <select id="time-jump" aria-label="Jump to time of day">
+            <option value="cycle">Live cycle</option><option value="360">Dawn</option>
+            <option value="720">Noon</option><option value="1080">Dusk</option><option value="0">Midnight</option>
+          </select>
+        </label>
+        <label class="quality">RENDER QUALITY
+          <select id="quality" aria-label="Graphics quality">
+            <option value="auto" selected>Adaptive</option><option value="high">High</option><option value="ultra">Ultra</option>
+          </select>
+        </label>
+      </div>
     </section>
-    <footer class="controls"><div><kbd>W A S D</kbd> Move</div><div><kbd>SHIFT</kbd> Sprint</div><div><kbd>MOUSE</kbd> Look</div><div><kbd>CLICK</kbd> Stun</div><div><kbd>R</kbd> Restart</div><div><kbd>ESC</kbd> Release mouse</div><span>DESKTOP ONLY</span></footer>
+    <footer class="controls" aria-label="Game controls">
+      <div><kbd>W A S D</kbd> Move</div><div><kbd>SHIFT</kbd> Sprint</div>
+      <div><kbd>MOUSE</kbd> Look</div><div><kbd>CLICK</kbd> Stun</div><div><kbd>E</kbd> Interact</div>
+      <div><kbd>M</kbd> World map</div><div><kbd>R</kbd> Restart</div><div><kbd>ESC</kbd> Release</div>
+    </footer>
   </main>
+  <script src="world.js"></script>
   <script src="game.js"></script>
 </body>
 </html>

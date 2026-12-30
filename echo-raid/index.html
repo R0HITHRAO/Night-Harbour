@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07141c">
+  <title>Echo Raid — Island Survey</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="game" aria-label="Echo Raid island exploration">
+    <canvas id="scene" aria-label="Third-person island view"></canvas>
+    <div class="screen-grain" aria-hidden="true"></div>
+    <header class="hud-top">
+      <div class="identity"><span class="mark" aria-hidden="true">◈</span><div><strong>ECHO RAID</strong><small>ISLAND SURVEY / 01</small></div></div>
+      <div class="objective"><span class="objective-icon">◇</span><div><small>ESCAPE THE ZOMBIE ISLAND</small><b>Start two generators, then reach the boat.</b></div><span class="progress">0 / 2</span></div>
+      <button id="pause" class="icon-button" aria-label="Pause game">Ⅱ</button>
+    </header>
+    <aside class="map-panel" aria-label="Island minimap">
+      <div class="map-title"><span>ISLAND RADAR</span><span>N ↑</span></div>
+      <canvas id="map" width="220" height="220"></canvas>
+      <div class="map-caption"><span id="zone">HARBOUR</span><span class="live">● LIVE</span></div>
+    </aside>
+    <div class="bottom-left"><span class="label">OPERATOR</span><div class="health"><i></i></div><span>100 / 100 HP</span></div>
+    <div class="desktop-help">WASD <span>MOVE</span> · MOUSE <span>LOOK</span> · SPACE <span>JUMP</span></div>
+    <div id="touch-controls" aria-label="Touch controls">
+      <div id="stick" role="group" aria-label="Movement joystick"><div id="knob"></div></div>
+      <div class="touch-actions"><button id="jump" aria-label="Jump">↑<small>JUMP</small></button></div>
+      <div class="look-hint">DRAG TO LOOK</div>
+    </div>
+    <section id="overlay" class="overlay">
+      <div class="card">
+        <div class="eyebrow"><i></i> FIELD OPERATIONS / 01</div>
+        <h1 id="overlay-title">ECHO <span>RAID</span></h1>
+        <p id="overlay-copy">A rain-soaked island awaits. Survey the harbour, village, warehouse and lighthouse.</p>
+        <button id="start">Enter island <span>→</span></button>
+        <div id="overlay-note">STEP 01 · EXPLORATION BUILD</div>
+      </div>
+    </section>
+    <div id="error" hidden>WebGL is unavailable. Enable hardware acceleration and reload.</div>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
